@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Opsync keeps fast teams and their projects in sync: one place to plan, track and ship the work that matters, without another status meeting.",
   icons: {
-    icon: "./favicon.ico",
+    icon: "/Fevicon.ico",
   },
   alternates: {
     canonical: "/",
