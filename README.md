@@ -3,7 +3,7 @@
 </div>
 
 <div align="center">
-  <h1 align="center">Opsync - Project Intelligence for Teams That Ship</h1>
+  <h1 align="center">Opsync ♦ Project Intelligence for Teams That Ship</h1>
   <p align="center">
     A clean, editorial <strong>project intelligence landing page</strong> built to communicate clarity, speed, and trust to modern shipping teams.
   </p>
