@@ -1,80 +1,145 @@
 "use client";
+
 import { useState } from "react";
-import PlusIcon from "../assets/icons/plus.svg";
-import MinusIcon from "../assets/icons/minus.svg";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Container, Cross, SectionLabel } from "./ui";
+import { cn } from "@/lib/utils";
+
 const items = [
   {
-    question: "What payment methods do you accept?",
+    question: "What is Opsync?",
     answer:
-      "We accept all major credit cards, PayPal, and various other payment methods depending on your location. Please contact our support team for more information on accepted payment methods in your region.",
+      "Opsync is a project intelligence platform. It keeps plans, status and decisions in one place, so a team can see what is moving and what needs attention.",
   },
   {
-    question: "How does the pricing work for teams?",
+    question: "How does it fit our existing tools?",
     answer:
-      "Our pricing is per user, per month. This means you only pay for the number of team members you have on your account. Discounts are available for larger teams and annual subscriptions.",
+      "It sits beside your workflow instead of replacing it. Work stays where it happens, and Opsync keeps the shared picture current.",
   },
   {
-    question: "Can I change my plan later?",
+    question: "Can we start with one team?",
     answer:
-      "Yes, you can upgrade or downgrade your plan at any time. Changes to your plan will be prorated and reflected in your next billing cycle.",
+      "Yes. One team and one project is enough to build the habit. Expand when it sticks.",
   },
   {
-    question: "Is my data secure?",
+    question: "Is our data secure?",
     answer:
-      "Security is our top priority. We use state of the art encryption and comply with the best industry practices to ensure that your data is stored securely and accessed only by authorized users.",
+      "Your workspace is private to your team. Access follows your roles, and nothing is shared outside your organisation.",
+  },
+  {
+    question: "How do we get access?",
+    answer:
+      "Request access below with your work email. We reply with the next steps.",
   },
 ];
 
-const AccordinationItem = ({
+function FaqItem({
   question,
   answer,
+  index,
+  open,
+  onToggle,
 }: {
   question: string;
   answer: string;
-}) => {
-  const [isOpen, setIsOpen] = useState(false);
+  index: number;
+  open: boolean;
+  onToggle: () => void;
+}) {
+  const reduce = useReducedMotion();
+  const panelId = `faq-panel-${index}`;
+  const buttonId = `faq-button-${index}`;
+
   return (
-    <div
-      className=" py-7 border-b border-white/30"
-      onClick={() => setIsOpen(!isOpen)}
-    >
-      <div className="flex items-center ">
-        <span className="flex-1 text-lg font-bold">{question}</span>
-        {isOpen ? <MinusIcon /> : <PlusIcon />}
-      </div>
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0, marginTop: 0 }}
-            animate={{ opacity: 1, height: "auto", marginTop: "16px" }}
-            exit={{ opacity: 0, height: 0, marginTop: 0 }}
+    <div className="border-b border-line">
+      <h3>
+        <button
+          id={buttonId}
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={onToggle}
+          className="flex w-full items-center justify-between gap-6 py-6 text-left"
+        >
+          <span className="text-[17px] font-medium sm:text-lg">{question}</span>
+          <span
+            aria-hidden="true"
+            className="relative flex size-6 shrink-0 items-center justify-center"
           >
-            {answer}
+            <span className="absolute h-px w-3 bg-ink" />
+            <span
+              className={cn(
+                "absolute h-3 w-px bg-ink transition-transform duration-200 motion-reduce:transition-none",
+                open && "rotate-90"
+              )}
+            />
+          </span>
+        </button>
+      </h3>
+      <AnimatePresence initial={false}>
+        {open ? (
+          <motion.div
+            id={panelId}
+            role="region"
+            aria-labelledby={buttonId}
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden"
+          >
+            <p className="max-w-[62ch] pb-6 text-[15px] leading-relaxed text-muted">
+              {answer}
+            </p>
           </motion.div>
-        )}
+        ) : null}
       </AnimatePresence>
     </div>
   );
-};
+}
 
-export const FAQs = () => {
+export function FAQs() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
   return (
-    <div className="bg-black text-white py-[72px] sm:py-24 bg-gradient-to-b from-[#5D2CA8] to-black ">
-      <div className="container">
-        <h2 className="text-5xl sm:text-6xl sm:w-[648px] mx-auto text-center text-white tracking-tighter">
-          Frequently Asked Questions
-        </h2>
-        <div className="mt-12 max-w-[648px] mx-auto">
-          {items.map(({ question, answer }) => (
-            <AccordinationItem
-              question={question}
-              answer={answer}
-              key={question}
-            />
-          ))}
+    <section id="faq" aria-labelledby="faq-title" className="border-b border-line">
+      <Container framed className="py-24 sm:py-32 lg:py-40">
+        <Cross className="-left-[5px] -top-[5px]" />
+        <Cross className="-right-[5px] -top-[5px]" />
+        <SectionLabel index="10" label="FAQ" meta="Straight answers" />
+
+        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <h2 id="faq-title" className="h2">
+              Questions, <span className="serif-i">answered plainly.</span>
+            </h2>
+            <p className="mt-5 max-w-[32ch] text-[15px] leading-relaxed text-muted">
+              Still unsure? Write to{" "}
+              <a
+                href="mailto:hello@opsync.example"
+                className="whitespace-nowrap text-ink underline decoration-line-strong underline-offset-4"
+              >
+                hello@opsync.example
+              </a>
+              .
+            </p>
+          </div>
+          <div className="border-t border-line lg:col-span-7 lg:col-start-6">
+            {items.map((item, index) => (
+              <FaqItem
+                key={item.question}
+                index={index}
+                question={item.question}
+                answer={item.answer}
+                open={openIndex === index}
+                onToggle={() =>
+                  setOpenIndex(openIndex === index ? null : index)
+                }
+              />
+            ))}
+          </div>
         </div>
-      </div>
-    </div>
+      </Container>
+    </section>
   );
-};
+}

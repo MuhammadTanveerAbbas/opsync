@@ -1,17 +1,197 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400;1,8..60,500&display=swap");
 
-html,
-body {
-    overscroll-behavior: none;
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+@layer base {
+  :root {
+    --paper: #fcfcfd;
+    --paper-raised: #ffffff;
+    --ink: #1c2024;
+    --muted: #60646c;
+    --faint: #6e7178;
+    --line: #e8e8ec;
+    --line-strong: #cdced6;
+    --night: #111113;
+    --night-ink: #edeef0;
+    --night-muted: #a9adb6;
+    --night-line: #363a3f;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Hide the scrollbar but keep scrolling: wheel, touch, keys and anchors still work. */
     scrollbar-width: none;
-    /* Firefox */
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
     -ms-overflow-style: none;
-    /* IE and Edge */
+    scrollbar-width: none;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .on-night :focus-visible {
+    outline-color: var(--night-ink);
+  }
 }
 
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-    display: none;
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-10;
+  }
+
+  .display {
+    @apply font-serif font-normal leading-[1.03] tracking-[-0.04em];
+    font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+    text-wrap: balance;
+  }
+
+  .h2 {
+    @apply font-serif font-normal leading-[1.08] tracking-[-0.04em];
+    font-size: clamp(1.9rem, 3.6vw, 3rem);
+    text-wrap: balance;
+  }
+
+  .h3 {
+    @apply text-xl font-medium leading-snug tracking-[-0.01em];
+  }
+
+  .eyebrow {
+    @apply font-mono text-[12px] leading-none text-muted;
+  }
+
+  .serif-i {
+    @apply font-serif font-normal italic tracking-[-0.01em];
+  }
+
+  .btn {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-colors duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-ink text-paper hover:bg-[#2e3138];
+  }
+
+  .btn-ghost {
+    @apply border border-line-strong text-ink hover:border-ink;
+  }
+
+  .btn-light {
+    @apply bg-night-ink text-night hover:bg-white;
+  }
+
+  .card {
+    @apply border border-line bg-paper-raised;
+    border-radius: 8px;
+  }
+
+  .hair-grid {
+    @apply grid gap-px overflow-hidden border border-line bg-line;
+    border-radius: 8px;
+  }
+
+  .hair-cell {
+    @apply bg-paper p-6 sm:p-8;
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-4 z-50 -translate-y-24 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-transform focus:translate-y-0;
+  }
+}
+
+@layer utilities {
+  .hero-plot {
+    width: clamp(220px, min(88vw, 76svh), 720px);
+    aspect-ratio: 1;
+  }
+
+  .hero-mark {
+    width: 52.8%;
+    height: 52.8%;
+  }
+
+  .enter {
+    opacity: 0;
+    animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .enter-1 {
+    animation-delay: 0.05s;
+  }
+
+  .enter-2 {
+    animation-delay: 0.16s;
+  }
+
+  .enter-3 {
+    animation-delay: 0.3s;
+  }
+
+  .enter-4 {
+    animation-delay: 0.42s;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .word {
+    opacity: 0;
+    animation: word-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes word-rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.35em);
+      filter: blur(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .enter,
+    .word {
+      animation: none;
+      opacity: 1;
+    }
+  }
 }

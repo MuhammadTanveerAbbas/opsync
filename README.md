@@ -1,76 +1,99 @@
-<div align="center">
+# Opsync
 
-<img src="https://i.postimg.cc/MZDF1xYT/Opsync.png" alt="Opsync SaaS Landing Page" width="500" />
+Project intelligence for teams that ship. This is the Opsync landing page:
+a single editorial page with a working waitlist form.
 
-<h1>Opsync 🚀 SaaS Landing Page 🌐</h1>
+- Live site: https://opsync-io.vercel.app/
+- Repository: https://github.com/MuhammadTanveerAbbas/opsync
 
-<img src="https://img.shields.io/badge/Next.js-black?style=for-the-badge&logo=next.js" height="40" alt="Next.js logo" />
-<img src="https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black&style=for-the-badge" height="40" alt="React logo" />
-<img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=for-the-badge" height="40" alt="TypeScript logo" />
-<img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" height="40" alt="Tailwind CSS logo" />
-<img src="https://img.shields.io/badge/Framer%20Motion-EF0093?logo=framer&logoColor=white&style=for-the-badge" height="40" alt="Framer Motion logo" />
+## Stack
 
-</div>
+- Next.js 14 (App Router)
+- TypeScript (strict)
+- Tailwind CSS
+- Framer Motion (FAQ accordion)
+- Lucide icons
 
----
+## Design language
 
-### 🧠 What is it
+A monochrome, paper-toned editorial system:
 
-**Opsync** is a modern, dark-themed SaaS landing page built with **Next.js 14**, **React**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
+- Paper `#FCFCFD`, ink `#1C2024`, hairline borders `#E8E8EC`, night `#111113`
+- Geist for text and UI, Source Serif 4 for the big statements, Geist Mono for labels
+- Hairline grid frames, two radii (8px cards, pill buttons), no gradients
 
-It delivers smooth animations, modular design, and optimized performance, making it perfect for startups and MVP launches.
+Fonts load from Google Fonts with a CSS `@import` in `src/app/globals.css`.
 
----
+## Page sections
 
-### 💡 Why it is
+The page is composed in `src/app/page.tsx`, in this order:
 
-Modern SaaS products require **visually stunning, performance-driven** landing pages to attract users and convey value instantly.
+| # | Section | Component | Purpose |
+|---|---------|-----------|---------|
+| 1 | Hero | `Hero.tsx` | Headline, promise, primary action |
+| 2 | Our thesis | `Thesis.tsx` | The three problems Opsync answers |
+| 3 | The method | `Method.tsx` | Plan and track, the two habits |
+| 4 | The platform | `Platform.tsx` | Board mock plus what the view does |
+| 5 | The anatomy | `Anatomy.tsx` | Board, timeline and log as three readings |
+| 6 | Field notes | `FieldNotes.tsx` | What changes: status, blockers, decisions |
+| 7 | Principles | `Principles.tsx` | The four rules the product keeps |
+| 8 | The maker | `Maker.tsx` | Who builds Opsync |
+| 9 | The name | `Name.tsx` | Ops plus Sync, the two halves |
+| 10 | FAQ | `FAQs.tsx` | Accordion with straight answers |
+| 11 | Get started | `Close.tsx` | Waitlist form on the night band |
 
-**Opsync** provides a scalable foundation with clean architecture, optimized SEO, and cutting-edge UI design.
+`Nav.tsx` holds the sticky navigation and `SiteFooter.tsx` the footer with the
+oversized wordmark. Shared primitives (`Container`, `Cross`, `SectionLabel`,
+`SyncMark`, `Wordmark`) live in `src/components/ui.tsx`.
 
----
+## Getting started
 
-### ⚙️ What is the Problem
+```bash
+npm install
+npm run dev
+```
 
-Many SaaS templates:
+Open http://localhost:3000.
 
-* Are not fully responsive or optimized for SEO
-* Lack modern animations or interactivity
-* Have cluttered, non-modular code structures
+Production build:
 
----
+```bash
+npm run build
+npm run start
+```
 
-### 🧩 What is the Solution
+## Waitlist API
 
-**Opsync SaaS Landing Page** solves these challenges with:
+`POST /api/waitlist` in `src/app/api/waitlist/route.ts` accepts JSON:
 
-* ⚡ **Next.js 14** for optimized builds and server-side rendering
-* 🎨 **Tailwind CSS + Shadcn/UI** for consistent, rapid styling
-* 🧱 **Modular React Components** for scalability and reusability
-* 🎞️ **Framer Motion** for smooth animations and interactions
-* 🌘 **Dark Theme** for sleek, modern visuals
+```json
+{ "email": "you@company.com" }
+```
 
----
+Responses:
 
-### 🚀 Result
+- `201` accepted
+- `422` invalid email
+- `400` body is not JSON
 
-A high-performance, visually engaging landing page that:
+Right now the route logs the email to the server console. Connect a real
+destination (for example Resend) where the comment marks it.
 
-* Works seamlessly across all devices
-* Loads fast and is optimized for search engines
-* Provides a premium dark-mode experience
-* Is easy to customize, extend, and deploy via **Vercel**
+## Project structure
 
----
+```text
+src/
+  app/
+    api/waitlist/route.ts   waitlist endpoint
+    globals.css             design tokens, type scale, component utilities
+    layout.tsx              metadata and root layout
+    page.tsx                composes every section
+  components/
+    ...                     one file per section, plus ui.tsx and BoardMock.tsx
+  lib/
+    utils.ts                cn() helper (clsx + tailwind-merge)
+```
 
-### 🛠️ Technology Used
+## Author
 
-**Next js • React Js • TypeScript • Tailwind CSS • Framer Motion • Shadcn/UI**
-
----
-
-<div align="center">
-
-Designed and Developed with 🧠 by **Muhammad Tanveer Abbas** 👾
-
-</div>
+Muhammad Tanveer Abbas.

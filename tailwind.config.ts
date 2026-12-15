@@ -8,30 +8,44 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      container: {
-        padding: '1rem', 
-        center: true,
+      colors: {
+        paper: "#fcfcfd",
+        "paper-raised": "#ffffff",
+        ink: "#1c2024",
+        muted: "#60646c",
+        faint: "#6e7178",
+        line: "#e8e8ec",
+        "line-strong": "#cdced6",
+        night: "#111113",
+        "night-ink": "#edeef0",
+        "night-muted": "#a9adb6",
+        "night-line": "#363a3f",
+        "danger-dark": "#f0a48f",
       },
-      keyframes: {
-        'infinite-scroll': {
-          from: { transform: 'translateX(0)' },
-          to: { transform: 'translateX(-100%)' },
-        },  
-        gradient: {
-          to: {
-            backgroundPosition: "var(--bg-size) 0",
-          },
-        },
+      fontFamily: {
+        sans: [
+          "Geist",
+          "Inter",
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "sans-serif",
+        ],
+        serif: ["Source Serif 4", "Iowan Old Style", "Georgia", "serif"],
+        mono: [
+          "Geist Mono",
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "monospace",
+        ],
       },
-      animation: {
-        'infinite-scroll': 'infinite-scroll 25s linear infinite',
-        gradient: "gradient 8s linear infinite",
-       
+      maxWidth: {
+        page: "1320px",
       },
-      
     },
   },
-  
-  plugins: [require("tailwindcss-animate")],
+  plugins: [],
 };
 export default config;
